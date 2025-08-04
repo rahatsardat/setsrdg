@@ -1,0 +1,53 @@
+<!-- অডিও সাউন্ড -->
+<audio id="funnySound" src="https://www.myinstants.com/media/sounds/bonk_i5kC1lF.mp3" preload="auto"></audio>
+
+<div class="gif-container">
+    <!-- পুরো ইমেজটিকে লিংকে র‍্যাপ করা হয়েছে -->
+    <a href="https://goto.now/gjf3r" target="_blank" class="gif-link">
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExZ3N2bzVwOWs0MGsyODRwc2o3a296MGh4OTMwbG85NW44cWF2Z3g5aiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/J5yb74x71i384/giphy.gif" 
+             alt="Funny GIF" class="gif-image" id="memeImage">
+    </a>
+    
+    <p class="caption" id="memeCaption">Click the GIF for a surprise! 😉</p>
+
+    <button class="new-gif-btn" id="newGifBtn">Show Me Another!</button>
+</div>
+
+<script>
+    const memeImage = document.getElementById('memeImage');
+    const memeCaption = document.getElementById('memeCaption');
+    const newGifBtn = document.getElementById('newGifBtn');
+    const funnySound = document.getElementById('funnySound');
+
+    const memeList = [
+        {
+            gif: 'https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExZ3N2bzVwOWs0MGsyODRwc2o3a296MGh4OTMwbG85NW44cWF2Z3g5aiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/J5yb74x71i384/giphy.gif',
+            caption: 'Me trying to act cool after making a stupid mistake.'
+        },
+        {
+            gif: 'https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbXN6OW5qZ2F2aHF1ZTF5dmNud2FqbnV6dHRvMzIycHBlOXQxYnV0YSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/QMHoU66sBXqqLqYvGO/giphy.gif',
+            caption: 'When my code finally works after 10 hours.'
+        },
+        {
+            gif: 'https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbTZucDB3dWZhcjU5NTczczN2em56a3UxcW5tNGNhd3J5dTVnaXZ0aCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/Zk9mW5OmXTz9e/giphy.gif',
+            caption: 'Me when the waiter brings my food.'
+        },
+        {
+            gif: 'https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExcnU5cDJ0aWk2dzJ0ZWUxbXJjM2I0bzMzeGpkeXR4d21taDduOWU1eSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/5i7umUqAOYYEw/giphy.gif',
+            caption: 'Just five more minutes of sleep...'
+        }
+    ];
+
+    let currentIndex = 0;
+
+    memeImage.addEventListener('click', () => {
+        funnySound.currentTime = 0;
+        funnySound.play();
+    });
+
+    newGifBtn.addEventListener('click', () => {
+        currentIndex = (currentIndex + 1) % memeList.length;
+        memeImage.src = memeList[currentIndex].gif;
+        memeCaption.textContent = memeList[currentIndex].caption;
+    });
+</script>
